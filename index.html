@@ -2262,5 +2262,24 @@ showSkeletons();
   }
 })();
 </script>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyArOOeN4qAqu-peOMly0iANtxu25MBbKgk",
+    authDomain: "daily-gk-8370.firebaseapp.com",
+    projectId: "daily-gk-8370",
+    storageBucket: "daily-gk-8370.firebasestorage.app",
+    messagingSenderId: "638792580649",
+    appId: "1:638792580649:web:36999de2a44699200da638",
+    measurementId: "G-Q5Q7FXQRM5"
+  };
+
+  try {
+    const app = initializeApp(firebaseConfig);
+    const analytics = getAnalytics(app);
+  } catch {}
+</script>
 </body>
 </html>
