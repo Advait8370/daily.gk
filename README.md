@@ -1,13 +1,42 @@
 # Daily GK
-Daily current affairs with a dated archive, updated by GitHub Actions.
 
-## Setup
-1. Create a public repository on github.com (for example `daily-gk`).
-2. Upload `index.html`, `update.py` and `README.md`.
-3. Choose Add file > Create new file, name it `.github/workflows/daily.yml`, and paste in that file's contents.
-4. Settings > Pages > Source: **GitHub Actions**.
-5. Actions > Daily GK > Run workflow.
+Daily current affairs for UPSC and Kerala PSC revision.
 
-Your site: `https://YOUR-USERNAME.github.io/daily-gk/`
+**Live site:** https://daily-gk-8370.vercel.app/
 
-Change sources by editing `FEEDS` in `update.py`.
+## Features
+- News from Kerala, India and the world, with Economy, Science, Environment and Sports
+- "On this day" history and a dated archive
+- Search, saved stories and revision progress
+- PDF download
+- 30-question quiz
+
+## How it works
+1. GitHub Actions runs `update.py` every day at about 5:47 am IST.
+2. The news is saved in `data/` and committed to this repository.
+3. Vercel redeploys the site from the new commit.
+
+## Files
+| File | Purpose |
+|---|---|
+| `index.html` | Main site |
+| `quiz.html` | Quiz page |
+| `update.py` | Collects the news |
+| `.github/workflows/daily.yml` | Daily schedule |
+| `data/` | News archive |
+
+## Update manually
+Open **Actions**, choose **Daily GK**, then click **Run workflow**.
+
+## Run locally
+```bash
+python update.py
+python -m http.server 8000
+```
+Open http://localhost:8000.
+
+## Sources
+The Hindu, BBC and UN News feeds, and Wikipedia's "On this day". Headlines link to the original publishers. Verify important facts with official sources.
+
+## Author
+Advait S. Blog: [Beyond The Horizon](https://beyondthehorizon-8370.blogspot.com/)

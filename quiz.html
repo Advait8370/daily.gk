@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily GK Quiz</title>
+<style>
+:root{--bg:#eef0fb;--card:#fff;--ink:#1c1b3a;--line:#d9dbf0;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#12112a;--card:#1d1c3d;--ink:#eeedff;--line:#33325c;color-scheme:dark}}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.05rem/1.6 Verdana,system-ui,sans-serif}
+header{background:linear-gradient(120deg,#241f63,#6b3f8f 65%,#f08a5d);color:#fff;padding:1.5rem 1rem;text-align:center}
+header a{color:#fff}
+h1{margin:0}
+main{max-width:42rem;margin:auto;padding:1rem}
+section{background:var(--card);border-radius:14px;padding:1rem 1.2rem;margin-bottom:1rem}
+label{display:block;border:1px solid var(--line);border-radius:10px;padding:.5rem .8rem;margin:.4rem 0;overflow-wrap:anywhere}
+label.right{background:#178a5533;border-color:#178a55}
+label.wrong{background:#d0456b33;border-color:#d0456b}
+button{font:inherit;font-weight:bold;width:100%;padding:.8rem;border:0;border-radius:12px;background:#ffd66b;color:#241f63;cursor:pointer}
+#score{font-size:1.4rem;font-weight:bold;text-align:center}
+</style>
+</head>
+<body>
+<header><h1>Daily GK Quiz</h1><a href="index.html">Back to stories</a></header>
+<main>
+<p id="score" role="status">Preparing your questions…</p>
+<div id="qs"></div>
+<button id="go" hidden>Submit answers</button>
+</main>
+<script>
+const TOTAL = 30, $ = id => document.getElementById(id);
+const el = (t, x) => { const n = document.createElement(t); if (x) n.textContent = x; return n; };
+const mix = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const json = async p => { const r = await fetch(p, {cache: "no-store"}); if (!r.ok) throw new Error(p); return r.json(); };
+const SKIP = new Set("The This That These Those After Before With From When What While Why How Here There They Their Its His Her And But For Are Has Have New More Over Under Into".split(" "));
+
+function build(items, history) {
+  const out = [], names = [], numbers = [];
+  const words = t => t.match(/\b([A-Z][A-Za-z-]{3,}|\d[\d,.]*\d)\b/g) || [];
+  for (const i of items) for (const w of words(i.title)) {
+    if (SKIP.has(w)) continue;
+    const pool = /^\d/.test(w) ? numbers : names;
+    if (!pool.includes(w)) pool.push(w);
+  }
+  for (const i of items) {
+    const found = mix(words(i.title).filter((w, n) => !SKIP.has(w) && !(n === 0 && i.title.startsWith(w))));
+    const answer = found[0];
+    if (!answer) continue;
+    const pool = /^\d/.test(answer) ? numbers : names;
+    const wrong = mix(pool.filter(w => w !== answer && !i.title.includes(w))).slice(0, 3);
+    if (wrong.length === 3) out.push({q: `${i.topic}: complete the headline. “${i.title.replace(answer, "_____")}”`, answer, options: mix([answer, ...wrong])});
+  }
+  const years = [...new Set(history.map(h => h.year))];
+  for (const h of history) {
+    const wrong = mix(years.filter(y => y !== h.year)).slice(0, 3);
+    if (wrong.length === 3) out.push({q: `In which year did this happen? ${h.text}`, answer: String(h.year), options: mix([h.year, ...wrong].map(String))});
+  }
+  return mix(out).slice(0, TOTAL);
+}
+
+(async () => {
+  try {
+    const days = (await json("data/index.json")).slice(0, 7);
+    const all = await Promise.all(days.map(d => json(`data/${d}.json`)));
+    const unique = (list, key) => [...new Map(list.map(x => [x[key], x])).values()];
+    const quiz = build(unique(all.flatMap(d => d.items), "link"), unique(all.flatMap(d => d.history), "text"));
+    if (!quiz.length) throw new Error("empty");
+    quiz.forEach((q, n) => {
+      const box = el("section");
+      box.append(el("p", `${n + 1}. ${q.q}`));
+      for (const o of q.options) {
+        const label = el("label"), input = el("input");
+        input.type = "radio"; input.name = "q" + n; input.value = o;
+        label.append(input, " " + o); box.append(label);
+      }
+      $("qs").append(box);
+    });
+    $("score").textContent = `${quiz.length} questions from the last ${days.length} day(s).`;
+    $("go").hidden = false;
+    let finished = false;
+    $("go").onclick = () => {
+      if (finished) return location.reload();
+      finished = true;
+      let score = 0;
+      quiz.forEach((q, n) => {
+        for (const input of document.getElementsByName("q" + n)) {
+          if (input.value === q.answer) { input.parentNode.classList.add("right"); if (input.checked) score++; }
+          else if (input.checked) input.parentNode.classList.add("wrong");
+          input.disabled = true;
+        }
+      });
+      $("score").textContent = `You scored ${score} out of ${quiz.length}.`;
+      $("go").textContent = "Try a new quiz";
+      scrollTo({top: 0, behavior: "smooth"});
+    };
+  } catch { $("score").textContent = "Couldn't build a quiz. Check that the data folder has news, then refresh."; }
+})();
+</script>
+</body>
+</html>

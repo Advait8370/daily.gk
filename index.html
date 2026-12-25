@@ -1655,6 +1655,7 @@ function copyNote(text) {
 let quizState = null;
 
 function startQuiz() {
+  location.href = "quiz.html"; return;
   const pool = data.history || [];
   const uniqueYears = [...new Set(pool.map(e => e.year))];
   if (uniqueYears.length < 4) {
