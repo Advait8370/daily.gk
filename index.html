@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>My Daily GK — Morning Current Affairs</title>
+<title>Daily GK — Morning Current Affairs</title>
 <link rel="icon" href="logo.png">
 <link rel="apple-touch-icon" href="logo.png">
 <script>
@@ -1336,9 +1336,9 @@ button, input, select {
 
 <nav class="topbar" aria-label="Primary controls">
   <div class="topbar-inner">
-    <a class="brand" href="#top" aria-label="My Daily GK home">
+    <a class="brand" href="#top" aria-label="Daily GK home">
       <img src="logo.png" alt="" width="48" height="48" style="background:#fff;border-radius:10px">
-      My Daily GK
+      Daily GK
     </a>
 
     <div class="date-nav" role="group" aria-label="Edition date">
@@ -1477,11 +1477,11 @@ button, input, select {
       <div class="about-head">
         <div class="avatar" aria-hidden="true">AS</div>
         <div>
-          <h2 id="about-heading">About My Daily GK</h2>
+          <h2 id="about-heading">About Daily GK</h2>
           <span class="about-role">Made by Advait S · UPSC &amp; Kerala PSC</span>
         </div>
       </div>
-      <p>My Daily GK gathers current affairs from Kerala, India and the world in one place, with a dated archive for revision.</p>
+      <p>Daily GK gathers current affairs from Kerala, India and the world in one place, with a dated archive for revision.</p>
       <p>It is made by Advait S, a Public Administration student preparing for the UPSC and Kerala PSC examinations.</p>
     </div>
     <div class="blog-callout">
@@ -1815,7 +1815,7 @@ function makePDF() {
   doc.setTextColor(255);
   doc.setFont("helvetica", "bold");
   doc.setFontSize(26);
-  doc.text("My Daily GK", 16, 18);
+  doc.text("Daily GK", 16, 18);
   doc.setFont("helvetica", "normal");
   doc.setFontSize(10.5);
   const sub = topic === "Saved"
@@ -1871,7 +1871,7 @@ function makePDF() {
     doc.setFont("helvetica", "normal");
     doc.setTextColor(120);
     doc.setFontSize(8);
-    doc.text("My Daily GK · Verify key facts with official sources", 16, 291);
+    doc.text("Daily GK · Verify key facts with official sources", 16, 291);
     doc.text(`Page ${n} of ${pages}`, 194, 291, { align: "right" });
   }
 
@@ -2258,7 +2258,7 @@ showSkeletons();
     updateDateArrows();
     renderEmpty(
       "No editions available yet",
-      "Run the My Daily GK workflow in your repository's GitHub Actions tab to fetch today's headlines, then refresh this page.",
+      "Run the Daily GK workflow in your repository's GitHub Actions tab to fetch today's headlines, then refresh this page.",
       false
     );
     updateProgress();
