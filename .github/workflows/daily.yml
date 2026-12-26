@@ -1,6 +1,6 @@
 name: Daily GK
 on:
-    schedule:
+  schedule:
     - cron: "17 21 * * *"   # about 2:47 am India time
     - cron: "43 0 * * *"    # backup, about 6:13 am India time
   workflow_dispatch:
