@@ -11,7 +11,7 @@
 (() => {
   try {
     const p = JSON.parse(localStorage.getItem("gkPrefs") || "{}");
-    const theme = p.theme || (matchMedia("(prefers-color-scheme:dark)").matches ? "dark" : "light");
+    const theme = p.theme || (matchMedia("(prefers-color-scheme:dark)").matches ? "dark" : "dark");
     document.documentElement.dataset.theme = theme;
     if (p.scale) document.documentElement.style.setProperty("--read-scale", p.scale);
   } catch {}
@@ -1330,6 +1330,19 @@ button, input, select {
 }
 @media (max-width:1024px){main,aside,section,div:has(>aside),div:has(>main){min-width:0}div:has(>aside){grid-template-columns:minmax(0,1fr)!important}.sidebar,.panel,.sidebar-grid-mobile{min-width:0;max-width:100%}.sidebar,.sidebar-grid-mobile{grid-template-columns:minmax(0,1fr)!important}}
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600&family=Open+Sans:ital,wght@0,400;0,600;1,800&display=swap">
+<style>
+/* Theme matched to the Beyond The Horizon blog */
+:root,[data-theme="dark"]{--font-sans:Lora,serif}
+[data-theme="dark"]{--bg:#1a1a1a;--surface:#2b2b2b;--surface-2:#353535;--surface-glass:rgba(26,26,26,.92);--ink:#fff;--ink-2:#ccc;--ink-3:#bdbdbd;--border:#3d3d3d;--border-strong:#555;--accent:#ff7357;--accent-soft:rgba(255,115,87,.15);--gold:#ff7357;--gold-hover:#ff8a73;--gold-ink:#1a1a1a;--t:#ff7357}
+body{font-family:Lora,serif}
+h1,h2,h3,.hero-kicker,.topbar-inner a{font-family:"Open Sans",sans-serif;font-style:italic;font-weight:800}
+button,input,select{font-family:"Open Sans",sans-serif}
+[data-theme="dark"] .hero{background:#ff7357;color:#2b2b2b}
+[data-theme="dark"] .hero :is(h1,h2,p,a,button,span,div){color:#2b2b2b}
+[data-theme="dark"] .hero-stats{background:#2b2b2b}
+[data-theme="dark"] .hero .hero-stats *{color:#fff!important}
+</style>
 </head>
 <body id="top">
 <a class="skip" href="#list">Skip to stories</a>
@@ -1531,7 +1544,7 @@ try {
   prefs = { ...prefs, ...p };
 } catch {}
 if (!prefs.theme) {
-  prefs.theme = matchMedia("(prefers-color-scheme:dark)").matches ? "dark" : "light";
+  prefs.theme = matchMedia("(prefers-color-scheme:dark)").matches ? "dark" : "dark";
 }
 
 function savePrefs() {
@@ -1571,7 +1584,7 @@ const THEME_META = {
 };
 
 function applyTheme(t) {
-  prefs.theme = THEMES.includes(t) ? t : "light";
+  prefs.theme = THEMES.includes(t) ? t : "dark";
   document.documentElement.dataset.theme = prefs.theme;
   $("themeLbl").textContent = THEME_META[prefs.theme].label;
   $("themeIco").innerHTML = THEME_META[prefs.theme].svg;
@@ -1803,7 +1816,7 @@ function makePDF() {
   const doc = new jspdf.jsPDF({ unit: "mm", format: "a4" });
   const dayVal = $("day").value || "archive";
 
-  doc.setFillColor(29, 24, 82);
+  doc.setFillColor(26, 26, 26);
   doc.rect(0, 0, 210, 36, "F");
   doc.setFillColor(245, 192, 74);
   doc.rect(0, 36, 210, 2, "F");
